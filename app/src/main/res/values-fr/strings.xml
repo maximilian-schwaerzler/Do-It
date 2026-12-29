@@ -19,10 +19,15 @@
         <item quantity="many">%1$d sélectionnés</item>
         <item quantity="other">%1$d sélectionnés</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">%1$d tâche supprimée</item>
+        <item quantity="many">%1$d tâches supprimées</item>
+        <item quantity="other">%1$d tâches supprimées</item>
+    </plurals>
     <string name="add_new_todo_fab">Ajouter une nouvelle tâche</string>
     <string name="you_did_everything_empty_text">Tu as tout fait ! 🚀</string>
-    <string name="done_headline">C\'est fait</string>
-    <string name="open_headline">Ouvrir</string>
+    <string name="done_headline">Terminées</string>
+    <string name="open_headline">À faire</string>
     <string name="nothing_to_do_empty_text">Rien à faire ! 🥳</string>
     <string name="add_new_todo_button">Ajoutez une nouvelle tâche à l\'aide du bouton ci-dessous.</string>
     <string name="discard_changes_question">Ignorer les modifications ?</string>
@@ -31,11 +36,11 @@
     <string name="keep_editing">Continuer à modifier</string>
     <string name="next">Suivant</string>
     <string name="cancel">Annuler</string>
-    <string name="done_fab">C\'est fait</string>
+    <string name="done_fab">Terminé</string>
     <string name="add_new_todo_app_bar">Ajouter une nouvelle tâche</string>
-    <string name="edit_todo_app_bar">Modifier la liste des tâches</string>
-    <string name="delete_todo">Supprimer la liste des tâches</string>
-    <string name="share_todo">Partager la liste des tâches</string>
+    <string name="edit_todo_app_bar">Modifier la tâche</string>
+    <string name="delete_todo">Supprimer la tâche</string>
+    <string name="share_todo">Partager la tâche</string>
     <string name="title">Titre</string>
     <string name="required">Obligatoire</string>
     <string name="description">Description</string>
@@ -52,9 +57,9 @@
     <string name="settings_language_dialog_title">Choisissez une langue</string>
     <string name="settings_language_system_default">Paramètres par défaut du système</string>
     <string name="settings_app_bar">Paramètres</string>
-    <string name="theme_light">Lumière</string>
+    <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
-    <string name="theme_follow_system">Système de suivi</string>
+    <string name="theme_follow_system">Suivre le système</string>
     <string name="settings_section_about">À propos</string>
     <string name="app_version">Version</string>
     <string name="source_code">Code source</string>
@@ -72,4 +77,23 @@
     <string name="do_not_ask_again_dialog">Ne me le redemande pas</string>
     <string name="add_widget_dialog">Ajouter un widget</string>
     <string name="add_widget_dialog_text">Souhaitez-vous ajouter à votre écran d\'accueil un widget présentant un aperçu de toutes vos tâches en cours ?</string>
+    <string name="permission_granted">Autorisation de notification accordée</string>
+    <string name="notification_permission_dialog_text">Pour vous avertir à l\'approche de la date limite, nous avons besoin de votre autorisation.</string>
+    <string name="notification_permission_dialog_title">Autorisation de notification</string>
+    <string name="todo_deadline_notif_channel_name">Date limite des tâches</string>
+    <string name="todo_deadline_notif_channel_description">Notifications concernant les dates limites des tâches</string>
+    <string name="deadline_notification_content_text">Votre tâche « %1$s » arrive à échéance dans %2$s</string>
+    <string name="deadline_notification_content_title">La date limite d\'une tâche approche</string>
+    <string name="settings_notif_lead_time">Délai de notification</string>
+    <string name="notif_lead_time_5_minutes">5 minutes</string>
+    <string name="notif_lead_time_30_minutes">30 minutes</string>
+    <string name="notif_lead_time_2_hours">2 heures</string>
+    <string name="notif_lead_time_1_day">1 jour</string>
+    <string name="undo_snackbar_action_label">Annuler</string>
+    <string name="dynamic_color_setting_label">Couleurs dynamiques</string>
+    <string name="sort_label_creation_date_newest_first">Plus récentes d\'abord</string>
+    <string name="sort_label_creation_date_oldest_first">Plus anciennes d\'abord</string>
+    <string name="sort_label_alphabetical_a_z">Ordre alphabétique</string>
+    <string name="sort_label_alphabetical_z_a">Ordre alphabétique (inversé)</string>
+    <string name="sort_label_deadline_soonest_first">Date limite (la plus proche d\'abord)</string>
 </resources>
