@@ -24,7 +24,7 @@ For a general overview of the project see the [README](README.md).
 
 - [Android Studio](https://developer.android.com/studio) Meerkat or newer
 - JDK 11 or newer (bundled with Android Studio)
-- Android SDK with API 24 (minimum) and API 36 (target) installed
+- Android SDK with API 37 (compile SDK) installed; the app supports API 26 and newer
 
 **Getting started**
 
