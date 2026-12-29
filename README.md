@@ -43,20 +43,20 @@ A modern Android to-do app built with Jetpack Compose and Material Design 3.
 
 | Layer       | Technology                                    |
 |-------------|-----------------------------------------------|
-| Language    | Kotlin 2.3.21                                 |
-| UI          | Jetpack Compose (BOM 2026.05.00) + Material 3 |
-| Navigation  | Navigation Compose 2.9.8 (type-safe routes)   |
-| Persistence | Room 2.8.4 · DataStore Preferences 1.2.1      |
+| Language    | Kotlin 2.4.20                                 |
+| UI          | Jetpack Compose (BOM 2026.09.00) + Material 3 |
+| Navigation  | Navigation Compose 2.10.2 (type-safe routes)  |
+| Persistence | Room 2.8.5 · DataStore Preferences 1.2.1      |
 | Async       | Kotlinx Coroutines 1.11.0                     |
 | Date/time   | Kotlinx Datetime 0.8.0                        |
 | Min SDK     | 26 (Android 8.0)                              |
-| Target SDK  | 36 (Android 15)                               |
+| Target SDK  | 36 (Android 16)                               |
 | Build       | Gradle Kotlin DSL + version catalog           |
 
 ## Requirements
 
-- Android Studio Meerkat or newer
-- JDK 11+
+- Android Studio Quail 4 (2026.1.4) or newer
+- JDK 17+
 - Android device or emulator running API 26+
 
 ## App translation

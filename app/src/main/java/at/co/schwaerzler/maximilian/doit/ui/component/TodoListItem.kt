@@ -30,9 +30,10 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxDefaults
+import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -96,7 +97,13 @@ fun TodoListItem(
         } else Color.Unspecified
     } ?: Color.Unspecified
 
-    val swipeToDismissBoxState = rememberSwipeToDismissBoxState()
+    // Deliberately not rememberSwipeToDismissBoxState(): it is saveable, and LazyColumn keeps saved
+    // state per item key after an item is removed. A todo restored via undo would come back in the
+    // dismissed state and immediately be deleted again.
+    val positionalThreshold = SwipeToDismissBoxDefaults.positionalThreshold
+    val swipeToDismissBoxState = remember {
+        SwipeToDismissBoxState(SwipeToDismissBoxValue.Settled, positionalThreshold)
+    }
     val haptic = LocalHapticFeedback.current
     var deleteIconScale by remember { mutableFloatStateOf(1f) }
     val animatedDeleteIconScale by animateFloatAsState(

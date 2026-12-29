@@ -22,9 +22,9 @@ For a general overview of the project see the [README](README.md).
 
 **Prerequisites**
 
-- [Android Studio](https://developer.android.com/studio) Meerkat or newer
-- JDK 11 or newer (bundled with Android Studio)
-- Android SDK with API 24 (minimum) and API 36 (target) installed
+- [Android Studio](https://developer.android.com/studio) Quail 4 (2026.1.4) or newer
+- JDK 17 or newer (bundled with Android Studio)
+- Android SDK with API 37 (compile SDK) installed; the app supports API 26 and newer
 
 **Getting started**
 
