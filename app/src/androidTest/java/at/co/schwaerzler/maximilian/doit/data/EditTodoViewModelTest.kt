@@ -19,6 +19,7 @@ package at.co.schwaerzler.maximilian.doit.data
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import at.co.schwaerzler.maximilian.doit.DoItApplication
 import at.co.schwaerzler.maximilian.doit.data.db.TodoDatabase
 import at.co.schwaerzler.maximilian.doit.data.db.TodoRepository
 import at.co.schwaerzler.maximilian.doit.data.db.entity.Todo
@@ -55,9 +56,11 @@ class EditTodoViewModelTest {
             .allowMainThreadQueries()
             .setQueryExecutor { it.run() }
             .build()
+        val appPreferences = (context as DoItApplication).appPreferences
         viewModel = EditTodoViewModel(
             context,
-            TodoRepository(context, db.todoDao(), context.appPreferencesDataStore),
+            TodoRepository(context, db.todoDao(), appPreferences),
+            appPreferences,
         )
     }
 
