@@ -13,7 +13,7 @@ For a general overview of the project see the [README](README.md).
 |---------------------------|-------------------------------------------------------------------------------------------------------------------|
 | Bug report                | Open a [GitHub issue](https://github.com/maximilian-schwaerzler/Do-It/issues)                                     |
 | Feature request           | Open a [GitHub issue](https://github.com/maximilian-schwaerzler/Do-It/issues)                                     |
-| New / updated translation | Translate on [Weblate](https://weblate.mschwaerzler.com/engage/do-it/) or see [Translations](#translations) below |
+| New / updated translation | Open a pull request (see [Translations](#translations))                                                           |
 | Code change               | Fork → branch → PR (see [Pull Requests](#submitting-a-pull-request))                                              |
 
 ---
@@ -103,16 +103,22 @@ at the end of the subject line where applicable (`fixes #42`).
 
 ## Translations
 
-The app is localized using Android string resources under `app/src/main/res/`. Translations are
-managed on [Weblate](https://weblate.mschwaerzler.com/engage/do-it/).
+The app is localized using Android string resources under `app/src/main/res/`. The English
+source is `values/strings.xml`; each language has its own `values-<code>/strings.xml`
+(e.g. `values-de/strings.xml`).
 
-**Contribute or update a translation** — sign up on Weblate and suggest or improve strings directly
-in your browser. Weblate automatically opens a pull request with your changes once they are
-approved.
+**Contribute or update a translation** — edit the `strings.xml` of your language and open a pull
+request. You can do this in your browser: open the file on GitHub and click the pencil icon, and
+GitHub forks the repository and guides you through the pull request. Strings missing from a
+language are shown in English. Leave placeholders such as `%1$s` intact, and don't translate strings
+marked `translatable="false"`.
+
+**Report a mistake** — if you'd rather not open a pull request, describe the correction in
+an [issue](https://github.com/maximilian-schwaerzler/Do-It/issues).
 
 **Request a new language** — open an issue using
 the [Language Request](https://github.com/maximilian-schwaerzler/Do-It/issues/new?template=language_request.yml)
-template, or request the language directly on Weblate.
+template.
 
 ---
 
