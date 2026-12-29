@@ -1,0 +1,8 @@
+- Swipe a todo to delete it, and undo if you change your mind
+- Sort your todos by deadline, name or creation date
+- Adjust the transparency and text color of the home screen widget in Settings
+- Tap a todo in the widget to open the app
+- Turn dynamic colors on or off in Settings
+- The splash screen now follows the theme selected in the app
+- Improved and completed translations
+- Various bug fixes and improvements
