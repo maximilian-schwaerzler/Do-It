@@ -22,8 +22,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
@@ -38,6 +42,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -45,15 +50,21 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -64,8 +75,11 @@ import at.co.schwaerzler.maximilian.doit.ui.component.MaxWidthLayout
 import at.co.schwaerzler.maximilian.doit.ui.theme.DoItTheme
 import at.co.schwaerzler.maximilian.doit.util.AppThemeMode
 import at.co.schwaerzler.maximilian.doit.util.NotificationLeadTime
+import at.co.schwaerzler.maximilian.doit.util.WidgetTextColor
 import at.co.schwaerzler.maximilian.doit.util.openUrl
+import java.text.NumberFormat
 import java.util.Locale
+import kotlin.math.roundToInt
 
 @Composable
 private fun SettingsSectionHeader(title: String, modifier: Modifier = Modifier) {
@@ -92,6 +106,8 @@ fun SettingsScreen(
     val currentLocaleTag by viewModel.currentLocaleTag.collectAsStateWithLifecycle()
     val useDynamicColors by viewModel.useDynamicColors.collectAsStateWithLifecycle()
     val notificationLeadTime by viewModel.notificationLeadTime.collectAsStateWithLifecycle()
+    val widgetTransparency by viewModel.widgetTransparency.collectAsStateWithLifecycle()
+    val widgetTextColor by viewModel.widgetTextColor.collectAsStateWithLifecycle()
     SettingsScreenContent(
         onNavigateBack = onNavigateBack,
         themeMode = themeMode,
@@ -104,6 +120,10 @@ fun SettingsScreen(
         onSetNotificationLeadTime = viewModel::setNotificationLeadTime,
         useDynamicColors = useDynamicColors,
         onSetUseDynamicColors = viewModel::setUseDynamicColor,
+        widgetTransparency = widgetTransparency,
+        onSetWidgetTransparency = viewModel::setWidgetTransparency,
+        widgetTextColor = widgetTextColor,
+        onSetWidgetTextColor = viewModel::setWidgetTextColor,
         modifier = modifier
     )
 }
@@ -122,7 +142,11 @@ fun SettingsScreenContent(
     onSetNotificationLeadTime: (NotificationLeadTime) -> Unit,
     modifier: Modifier = Modifier,
     useDynamicColors: Boolean,
-    onSetUseDynamicColors: (Boolean) -> Unit
+    onSetUseDynamicColors: (Boolean) -> Unit,
+    widgetTransparency: Int,
+    onSetWidgetTransparency: (Int) -> Unit,
+    widgetTextColor: WidgetTextColor,
+    onSetWidgetTextColor: (WidgetTextColor) -> Unit
 ) {
     val context = LocalContext.current
     val githubUrl = stringResource(R.string.github_repo_url)
@@ -131,6 +155,7 @@ fun SettingsScreenContent(
 
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
+    var showWidgetTextColorDialog by remember { mutableStateOf(false) }
     var notifLeadTimeExpanded by remember { mutableStateOf(false) }
 
     val currentLanguageDisplay = if (currentLocaleTag.isEmpty()) {
@@ -183,6 +208,21 @@ fun SettingsScreenContent(
                         Icon(painterResource(R.drawable.colors_24px), contentDescription = null)
                     },
                     trailingContent = { Switch(useDynamicColors, { onSetUseDynamicColors(it) }) }
+                )
+
+                WidgetTransparencyItem(widgetTransparency, onSetWidgetTransparency)
+
+                ListItem(
+                    headlineContent = {
+                        Text(stringResource(R.string.settings_widget_text_color))
+                    },
+                    supportingContent = {
+                        Text(stringResource(widgetTextColor.labelRes))
+                    },
+                    leadingContent = {
+                        Icon(painterResource(R.drawable.title_24px), contentDescription = null)
+                    },
+                    modifier = Modifier.clickable { showWidgetTextColorDialog = true }
                 )
 
                 ListItem(
@@ -290,6 +330,17 @@ fun SettingsScreenContent(
         )
     }
 
+    if (showWidgetTextColorDialog) {
+        WidgetTextColorDialog(
+            current = widgetTextColor,
+            onDismiss = { showWidgetTextColorDialog = false },
+            onSelect = { textColor ->
+                onSetWidgetTextColor(textColor)
+                showWidgetTextColorDialog = false
+            }
+        )
+    }
+
     if (showThemeDialog) {
         ThemePickerDialog(
             themeMode,
@@ -302,6 +353,77 @@ fun SettingsScreenContent(
             }
         )
     }
+}
+
+/** Slider in 10 % steps. The value is only reported once the user lets go of the slider. */
+@Composable
+private fun WidgetTransparencyItem(transparency: Int, onSetTransparency: (Int) -> Unit) {
+    val label = stringResource(R.string.settings_widget_transparency)
+    val locale = LocalConfiguration.current.locales[0]
+    var sliderValue by remember(transparency) { mutableFloatStateOf(transparency / 100f) }
+
+    ListItem(
+        headlineContent = { Text(label) },
+        supportingContent = {
+            Slider(
+                value = sliderValue,
+                onValueChange = { sliderValue = it },
+                onValueChangeFinished = { onSetTransparency((sliderValue * 100).roundToInt()) },
+                steps = 9,
+                modifier = Modifier.semantics { contentDescription = label }
+            )
+        },
+        leadingContent = {
+            Icon(painterResource(R.drawable.opacity_24px), contentDescription = null)
+        },
+        trailingContent = {
+            // Fixed width, so that the slider isn't resized while it is being dragged.
+            Text(
+                NumberFormat.getPercentInstance(locale).format(sliderValue),
+                textAlign = TextAlign.End,
+                modifier = Modifier.widthIn(min = 48.dp)
+            )
+        }
+    )
+}
+
+@Composable
+private fun WidgetTextColorDialog(
+    current: WidgetTextColor,
+    onDismiss: () -> Unit,
+    onSelect: (WidgetTextColor) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_widget_text_color)) },
+        text = {
+            Column(Modifier.selectableGroup()) {
+                WidgetTextColor.entries.forEach { option ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = option == current,
+                                role = Role.RadioButton,
+                                onClick = { onSelect(option) }
+                            ),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(selected = option == current, onClick = null)
+                        Text(
+                            text = stringResource(option.labelRes),
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(start = 12.dp)
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        }
+    )
 }
 
 @Composable
@@ -425,6 +547,10 @@ private fun SettingsScreenPreview() {
             onSetNotificationLeadTime = {},
             useDynamicColors = true,
             onSetUseDynamicColors = {},
+            widgetTransparency = 40,
+            onSetWidgetTransparency = {},
+            widgetTextColor = WidgetTextColor.AUTOMATIC,
+            onSetWidgetTextColor = {},
         )
     }
 }
@@ -446,6 +572,10 @@ private fun SettingsScreenDarkPreview() {
                 onSetNotificationLeadTime = {},
                 useDynamicColors = true,
                 onSetUseDynamicColors = {},
+                widgetTransparency = 40,
+                onSetWidgetTransparency = {},
+                widgetTextColor = WidgetTextColor.AUTOMATIC,
+                onSetWidgetTextColor = {},
             )
         }
     }

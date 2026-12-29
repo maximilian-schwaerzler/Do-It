@@ -17,6 +17,7 @@
 package at.co.schwaerzler.maximilian.doit
 
 import android.content.Context
+import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -39,6 +40,7 @@ import androidx.glance.appwidget.components.TitleBar
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.provideContent
+import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxSize
@@ -49,8 +51,10 @@ import androidx.glance.preview.ExperimentalGlancePreviewApi
 import androidx.glance.preview.Preview
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
 import at.co.schwaerzler.maximilian.doit.data.db.entity.TodoState
 import at.co.schwaerzler.maximilian.doit.data.db.entity.TodoSummary
+import at.co.schwaerzler.maximilian.doit.util.WidgetTextColor
 import kotlin.time.Clock
 
 class OverviewWidget : GlanceAppWidget() {
@@ -60,25 +64,36 @@ class OverviewWidget : GlanceAppWidget() {
         provideContent {
             GlanceTheme {
                 val context = LocalContext.current
-                val repo = remember {
-                    (context.applicationContext as DoItApplication).repository
-                }
+                val app = context.applicationContext as DoItApplication
+                val repo = remember { app.repository }
                 val todos by repo.getOpenSummaries().collectAsState(emptyList())
-                OverviewWidgetContent(todos)
+                val transparency by app.appPreferences.widgetTransparency.collectAsState()
+                val textColor by app.appPreferences.widgetTextColor.collectAsState()
+                OverviewWidgetContent(todos, transparency, textColor)
             }
         }
     }
 
     @Composable
-    fun OverviewWidgetContent(todos: List<TodoSummary>) {
+    fun OverviewWidgetContent(
+        todos: List<TodoSummary>,
+        transparencyPercent: Int = 0,
+        textColor: WidgetTextColor = WidgetTextColor.AUTOMATIC
+    ) {
         val context = LocalContext.current
+        val contentColor = textColor.color?.let { ColorProvider(it) }
+            ?: GlanceTheme.colors.onSurface
         Scaffold(
             titleBar = {
                 TitleBar(
                     title = context.getString(R.string.app_name),
                     startIcon = ImageProvider(R.drawable.check_24px),
+                    iconColor = contentColor,
+                    textColor = contentColor,
                 )
             },
+            backgroundColor = GlanceTheme.colors.widgetBackground
+                .withTransparency(context, transparencyPercent),
             modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>())
         ) {
             if (todos.isEmpty()) {
@@ -91,11 +106,11 @@ class OverviewWidget : GlanceAppWidget() {
                         ImageProvider(R.drawable.check_circle_24px),
                         modifier = GlanceModifier.size(35.dp).padding(bottom = 8.dp),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(GlanceTheme.colors.onSurface)
+                        colorFilter = ColorFilter.tint(contentColor)
                     )
                     Text(
                         text = context.getString(R.string.nothing_to_do_empty_text),
-                        style = TextStyle(color = GlanceTheme.colors.onSurface)
+                        style = TextStyle(color = contentColor)
                     )
                 }
             } else {
@@ -109,11 +124,13 @@ class OverviewWidget : GlanceAppWidget() {
                             text = "- ${todo.title}",
                             maxLines = 1,
                             style = TextStyle(
-                                color = GlanceTheme.colors.onSurface,
+                                color = contentColor,
                                 fontSize = 14.sp,
                             ),
                             modifier = GlanceModifier
                                 .fillMaxWidth()
+                                // List rows don't pass taps on to the clickable scaffold.
+                                .clickable(actionStartActivity<MainActivity>())
                                 .padding(vertical = 4.dp)
                         )
                     }
@@ -121,6 +138,25 @@ class OverviewWidget : GlanceAppWidget() {
             }
         }
     }
+}
+
+/**
+ * Returns this color with [percent] transparency applied. The light and dark variants are resolved
+ * separately, so the widget still follows the system's dark mode.
+ */
+internal fun ColorProvider.withTransparency(context: Context, percent: Int): ColorProvider {
+    if (percent <= 0) return this
+
+    fun resolve(nightMode: Int) = getColor(
+        context.createConfigurationContext(Configuration(context.resources.configuration).apply {
+            uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or nightMode
+        })
+    ).let { it.copy(alpha = it.alpha * (1f - percent.coerceAtMost(100) / 100f)) }
+
+    return ColorProvider(
+        day = resolve(Configuration.UI_MODE_NIGHT_NO),
+        night = resolve(Configuration.UI_MODE_NIGHT_YES)
+    )
 }
 
 @OptIn(ExperimentalGlancePreviewApi::class)

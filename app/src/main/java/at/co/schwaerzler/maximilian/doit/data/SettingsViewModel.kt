@@ -19,19 +19,27 @@ package at.co.schwaerzler.maximilian.doit.data
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import at.co.schwaerzler.maximilian.doit.DoItApplication
+import at.co.schwaerzler.maximilian.doit.OverviewWidget
 import at.co.schwaerzler.maximilian.doit.R
 import at.co.schwaerzler.maximilian.doit.util.AppThemeMode
 import at.co.schwaerzler.maximilian.doit.util.NotificationLeadTime
+import at.co.schwaerzler.maximilian.doit.util.WidgetTextColor
 import at.co.schwaerzler.maximilian.doit.util.applyNightMode
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /** ViewModel for the settings screen, owning theme preference, locale, and app-version state. */
@@ -42,6 +50,8 @@ class SettingsViewModel(
     val themeMode = appPreferences.themeMode
     val notificationLeadTime = appPreferences.notificationLeadTime
     val useDynamicColors = appPreferences.useDynamicColors
+    val widgetTransparency = appPreferences.widgetTransparency
+    val widgetTextColor = appPreferences.widgetTextColor
     val versionName: String? =
         application.packageManager.getPackageInfo(application.packageName, 0).versionName
     private val _currentLocaleTag = MutableStateFlow(run {
@@ -66,6 +76,22 @@ class SettingsViewModel(
 
     fun setUseDynamicColor(use: Boolean) {
         appPreferences.saveUseDynamicColors(use)
+    }
+
+    fun setWidgetTransparency(percent: Int) =
+        updateWidgetsAfter { appPreferences.saveWidgetTransparency(percent) }
+
+    fun setWidgetTextColor(textColor: WidgetTextColor) =
+        updateWidgetsAfter { appPreferences.saveWidgetTextColor(textColor) }
+
+    /** Waits for [save] to finish, then redraws all placed widgets. */
+    private fun updateWidgetsAfter(save: () -> Job) {
+        viewModelScope.launch {
+            withContext(NonCancellable) {
+                save().join()
+                OverviewWidget().updateAll(application)
+            }
+        }
     }
 
     fun setLanguage(tag: String) {

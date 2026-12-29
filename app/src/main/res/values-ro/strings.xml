@@ -63,6 +63,11 @@
     <string name="settings_section_general">Generalități</string>
     <string name="overview_widget_description">Prezentare generală a sarcinilor tale restante</string>
     <string name="new_todo_shortcut_short_label">Nouă sarcină</string>
+    <string name="settings_widget_transparency">Transparența widgetului</string>
+    <string name="settings_widget_text_color">Culoarea textului widgetului</string>
+    <string name="widget_text_color_automatic">Automată</string>
+    <string name="widget_text_color_light">Deschisă</string>
+    <string name="widget_text_color_dark">Închisă</string>
     <string name="yes_dialog">Da</string>
     <string name="do_not_ask_again_dialog">Nu mai întreba</string>
     <string name="add_widget_dialog">Adaugă un widget</string>
