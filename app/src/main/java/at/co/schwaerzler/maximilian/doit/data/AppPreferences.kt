@@ -27,6 +27,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import at.co.schwaerzler.maximilian.doit.util.AppThemeMode
 import at.co.schwaerzler.maximilian.doit.util.NotificationLeadTime
 import at.co.schwaerzler.maximilian.doit.util.SortOrder
+import at.co.schwaerzler.maximilian.doit.util.WidgetTextColor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
@@ -114,6 +115,24 @@ class AppPreferences(
         }
     }
 
+    /** Transparency of the home-screen widget background in percent (0 = opaque). */
+    val widgetTransparency = dataStore.data.map {
+        (it[WIDGET_TRANSPARENCY] ?: 0).coerceIn(0, 100)
+    }.stateIn(scope, SharingStarted.Eagerly, 0)
+
+    fun saveWidgetTransparency(percent: Int) = scope.launch {
+        dataStore.edit { it[WIDGET_TRANSPARENCY] = percent.coerceIn(0, 100) }
+    }
+
+    val widgetTextColor = dataStore.data.map { prefs ->
+        WidgetTextColor.entries.find { it.name == prefs[WIDGET_TEXT_COLOR] }
+            ?: WidgetTextColor.AUTOMATIC
+    }.stateIn(scope, SharingStarted.Eagerly, WidgetTextColor.AUTOMATIC)
+
+    fun saveWidgetTextColor(textColor: WidgetTextColor) = scope.launch {
+        dataStore.edit { it[WIDGET_TEXT_COLOR] = textColor.name }
+    }
+
     companion object {
         val THEME = stringPreferencesKey("theme")
         val NOTIFICATION_LEAD_TIME = stringPreferencesKey("notification_lead_time")
@@ -123,6 +142,8 @@ class AppPreferences(
         val TODOS_DONE_COUNT = intPreferencesKey("todos_done_count")
         val USE_DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
         val HOME_SCREEN_SORT_ORDER = stringPreferencesKey("home_screen_sort_order")
+        val WIDGET_TRANSPARENCY = intPreferencesKey("widget_transparency")
+        val WIDGET_TEXT_COLOR = stringPreferencesKey("widget_text_color")
     }
 }
 

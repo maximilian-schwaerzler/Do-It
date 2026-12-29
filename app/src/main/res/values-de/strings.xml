@@ -62,6 +62,11 @@
     <string name="settings_section_general">Allgemein</string>
     <string name="overview_widget_description">Übersicht über deine offenen Aufgaben</string>
     <string name="new_todo_shortcut_short_label">Neue Aufgabe</string>
+    <string name="settings_widget_transparency">Widget-Transparenz</string>
+    <string name="settings_widget_text_color">Widget-Textfarbe</string>
+    <string name="widget_text_color_automatic">Automatisch</string>
+    <string name="widget_text_color_light">Hell</string>
+    <string name="widget_text_color_dark">Dunkel</string>
     <string name="yes_dialog">Ja</string>
     <string name="do_not_ask_again_dialog">Nicht nochmal fragen</string>
     <string name="add_widget_dialog">Widget hinzufügen</string>
