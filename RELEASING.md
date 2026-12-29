@@ -6,7 +6,7 @@ Follow these steps in order when cutting a new release.
 
 - [ ] All intended commits are merged to `master`
 - [ ] `./gradlew check` passes clean (lint + unit tests)
-- [ ] Open Weblate PRs with translation updates are merged
+- [ ] Open translation pull requests are reviewed and merged
 
 ## 2. Version bump
 
@@ -21,7 +21,11 @@ Update the version in **both** of the following files:
 
 Create `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` with the English release notes.
 
-Other languages will be translated via Weblate after the release.
+Other languages can be filled in with DeepL. This only adds missing files, so review the result before committing:
+
+```bash
+python tools/translate.py fastlane --api-key KEY de fr
+```
 
 ## 4. Commit & tag
 
