@@ -19,6 +19,11 @@
         <item quantity="many">%1$d selezionati</item>
         <item quantity="other">%1$d selezionati</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">Attività eliminata</item>
+        <item quantity="many">Attività eliminate</item>
+        <item quantity="other">Attività eliminate</item>
+    </plurals>
     <string name="add_new_todo_fab">Aggiungi una nuova attività</string>
     <string name="you_did_everything_empty_text">Hai fatto tutto! 🚀</string>
     <string name="done_headline">Fatto</string>
@@ -67,4 +72,23 @@
     <string name="do_not_ask_again_dialog">Non chiedermelo di nuovo</string>
     <string name="add_widget_dialog">Aggiungi widget</string>
     <string name="add_widget_dialog_text">Ti piacerebbe aggiungere alla schermata iniziale un widget con una panoramica di tutte le tue attività in corso?</string>
+    <string name="permission_granted">Autorizzazione alle notifiche concessa</string>
+    <string name="notification_permission_dialog_text">Per avvisarti quando si avvicina la scadenza, abbiamo bisogno della tua autorizzazione.</string>
+    <string name="notification_permission_dialog_title">Autorizzazione alle notifiche</string>
+    <string name="todo_deadline_notif_channel_name">Scadenza delle attività</string>
+    <string name="todo_deadline_notif_channel_description">Notifiche sulle scadenze delle attività</string>
+    <string name="deadline_notification_content_text">La tua attività «%1$s» scade tra %2$s</string>
+    <string name="deadline_notification_content_title">Scadenza di un\'attività in arrivo</string>
+    <string name="settings_notif_lead_time">Anticipo delle notifiche</string>
+    <string name="notif_lead_time_5_minutes">5 minuti</string>
+    <string name="notif_lead_time_30_minutes">30 minuti</string>
+    <string name="notif_lead_time_2_hours">2 ore</string>
+    <string name="notif_lead_time_1_day">1 giorno</string>
+    <string name="undo_snackbar_action_label">Annulla</string>
+    <string name="dynamic_color_setting_label">Colori dinamici</string>
+    <string name="sort_label_creation_date_newest_first">Più recenti prima</string>
+    <string name="sort_label_creation_date_oldest_first">Meno recenti prima</string>
+    <string name="sort_label_alphabetical_a_z">Ordine alfabetico</string>
+    <string name="sort_label_alphabetical_z_a">Ordine alfabetico (inverso)</string>
+    <string name="sort_label_deadline_soonest_first">Scadenza (più vicina prima)</string>
 </resources>

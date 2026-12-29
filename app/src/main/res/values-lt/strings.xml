@@ -20,6 +20,12 @@
         <item quantity="many">%1$d pasirinktų</item>
         <item quantity="other">%1$d pasirinktų</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">Ištrinta %1$d užduotis</item>
+        <item quantity="few">Ištrintos %1$d užduotys</item>
+        <item quantity="many">Ištrinta %1$d užduoties</item>
+        <item quantity="other">Ištrinta %1$d užduočių</item>
+    </plurals>
     <string name="add_new_todo_fab">Pridėti naują užduotį</string>
     <string name="you_did_everything_empty_text">Tu viską padarei! 🚀</string>
     <string name="done_headline">Baigta</string>
@@ -68,4 +74,23 @@
     <string name="do_not_ask_again_dialog">Daugiau neklausk</string>
     <string name="add_widget_dialog">Pridėti valdiklį</string>
     <string name="add_widget_dialog_text">Ar norėtumėte pagrindiniame ekrane įdėti valdiklį, kuriame būtų pateikta visų jūsų neatliktų užduočių apžvalga?</string>
+    <string name="permission_granted">Pranešimų leidimas suteiktas</string>
+    <string name="notification_permission_dialog_text">Kad galėtume pranešti apie artėjantį terminą, mums reikia jūsų leidimo.</string>
+    <string name="notification_permission_dialog_title">Pranešimų leidimas</string>
+    <string name="todo_deadline_notif_channel_name">Užduočių terminai</string>
+    <string name="todo_deadline_notif_channel_description">Pranešimai apie užduočių terminus</string>
+    <string name="deadline_notification_content_text">Iki užduoties „%1$s“ termino liko: %2$s</string>
+    <string name="deadline_notification_content_title">Artėja užduoties terminas</string>
+    <string name="settings_notif_lead_time">Išankstinio pranešimo laikas</string>
+    <string name="notif_lead_time_5_minutes">5 minutės</string>
+    <string name="notif_lead_time_30_minutes">30 minučių</string>
+    <string name="notif_lead_time_2_hours">2 valandos</string>
+    <string name="notif_lead_time_1_day">1 diena</string>
+    <string name="undo_snackbar_action_label">Anuliuoti</string>
+    <string name="dynamic_color_setting_label">Dinaminės spalvos</string>
+    <string name="sort_label_creation_date_newest_first">Pirmiausia naujausios</string>
+    <string name="sort_label_creation_date_oldest_first">Pirmiausia seniausios</string>
+    <string name="sort_label_alphabetical_a_z">Pagal abėcėlę</string>
+    <string name="sort_label_alphabetical_z_a">Pagal abėcėlę (atvirkščiai)</string>
+    <string name="sort_label_deadline_soonest_first">Terminas (pirmiausia artimiausias)</string>
 </resources>

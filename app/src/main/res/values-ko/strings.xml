@@ -17,6 +17,9 @@
     <plurals name="todos_selected_template">
         <item quantity="other">%1$d 선택됨</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="other">할 일이 삭제됨</item>
+    </plurals>
     <string name="add_new_todo_fab">새 할 일 추가</string>
     <string name="you_did_everything_empty_text">정말 대단해요! 🚀</string>
     <string name="done_headline">완료</string>
@@ -65,4 +68,23 @@
     <string name="do_not_ask_again_dialog">다시는 묻지 마</string>
     <string name="add_widget_dialog">위젯 추가</string>
     <string name="add_widget_dialog_text">홈 화면에 진행 중인 모든 작업의 개요를 보여주는 위젯을 추가하시겠습니까?</string>
+    <string name="permission_granted">알림 권한이 허용됨</string>
+    <string name="notification_permission_dialog_text">마감일이 다가올 때 알림을 보내려면 권한이 필요합니다.</string>
+    <string name="notification_permission_dialog_title">알림 권한</string>
+    <string name="todo_deadline_notif_channel_name">할 일 마감일</string>
+    <string name="todo_deadline_notif_channel_description">할 일 마감일 알림</string>
+    <string name="deadline_notification_content_text">할 일 \'%1$s\'의 마감까지 %2$s 남았습니다</string>
+    <string name="deadline_notification_content_title">할 일 마감 임박</string>
+    <string name="settings_notif_lead_time">미리 알림 시간</string>
+    <string name="notif_lead_time_5_minutes">5분</string>
+    <string name="notif_lead_time_30_minutes">30분</string>
+    <string name="notif_lead_time_2_hours">2시간</string>
+    <string name="notif_lead_time_1_day">1일</string>
+    <string name="undo_snackbar_action_label">실행 취소</string>
+    <string name="dynamic_color_setting_label">다이내믹 색상</string>
+    <string name="sort_label_creation_date_newest_first">최근 생성순</string>
+    <string name="sort_label_creation_date_oldest_first">오래된 생성순</string>
+    <string name="sort_label_alphabetical_a_z">가나다순</string>
+    <string name="sort_label_alphabetical_z_a">가나다 역순</string>
+    <string name="sort_label_deadline_soonest_first">마감일 빠른순</string>
 </resources>

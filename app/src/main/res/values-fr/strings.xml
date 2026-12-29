@@ -19,6 +19,11 @@
         <item quantity="many">%1$d sélectionnés</item>
         <item quantity="other">%1$d sélectionnés</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">%1$d tâche supprimée</item>
+        <item quantity="many">%1$d tâches supprimées</item>
+        <item quantity="other">%1$d tâches supprimées</item>
+    </plurals>
     <string name="add_new_todo_fab">Ajouter une nouvelle tâche</string>
     <string name="you_did_everything_empty_text">Tu as tout fait ! 🚀</string>
     <string name="done_headline">C\'est fait</string>
@@ -67,4 +72,23 @@
     <string name="do_not_ask_again_dialog">Ne me le redemande pas</string>
     <string name="add_widget_dialog">Ajouter un widget</string>
     <string name="add_widget_dialog_text">Souhaitez-vous ajouter à votre écran d\'accueil un widget présentant un aperçu de toutes vos tâches en cours ?</string>
+    <string name="permission_granted">Autorisation de notification accordée</string>
+    <string name="notification_permission_dialog_text">Pour vous avertir à l\'approche de la date limite, nous avons besoin de votre autorisation.</string>
+    <string name="notification_permission_dialog_title">Autorisation de notification</string>
+    <string name="todo_deadline_notif_channel_name">Date limite des tâches</string>
+    <string name="todo_deadline_notif_channel_description">Notifications concernant les dates limites des tâches</string>
+    <string name="deadline_notification_content_text">Votre tâche « %1$s » arrive à échéance dans %2$s</string>
+    <string name="deadline_notification_content_title">La date limite d\'une tâche approche</string>
+    <string name="settings_notif_lead_time">Délai de notification</string>
+    <string name="notif_lead_time_5_minutes">5 minutes</string>
+    <string name="notif_lead_time_30_minutes">30 minutes</string>
+    <string name="notif_lead_time_2_hours">2 heures</string>
+    <string name="notif_lead_time_1_day">1 jour</string>
+    <string name="undo_snackbar_action_label">Annuler</string>
+    <string name="dynamic_color_setting_label">Couleurs dynamiques</string>
+    <string name="sort_label_creation_date_newest_first">Plus récentes d\'abord</string>
+    <string name="sort_label_creation_date_oldest_first">Plus anciennes d\'abord</string>
+    <string name="sort_label_alphabetical_a_z">Ordre alphabétique</string>
+    <string name="sort_label_alphabetical_z_a">Ordre alphabétique (inversé)</string>
+    <string name="sort_label_deadline_soonest_first">Date limite (la plus proche d\'abord)</string>
 </resources>

@@ -123,6 +123,8 @@ fun HomeScreen(
             val snackbarResult = snackbarHostState.showSnackbar(
                 resources.getQuantityString(
                     R.plurals.todos_deleted_template,
+                    pendingUndoTodos.size,
+                    // Only some languages include the count in the message.
                     pendingUndoTodos.size
                 ),
                 actionLabel = resources.getString(R.string.undo_snackbar_action_label),

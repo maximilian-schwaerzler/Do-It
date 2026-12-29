@@ -18,6 +18,10 @@
         <item quantity="one">%1$d seçilmiş</item>
         <item quantity="other">%1$d seçilmiş</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">Görev silindi</item>
+        <item quantity="other">Görevler silindi</item>
+    </plurals>
     <string name="add_new_todo_fab">Yeni bir yapılacaklar listesi maddesi ekle</string>
     <string name="you_did_everything_empty_text">Her şeyi sen yaptın! 🚀</string>
     <string name="done_headline">Tamam</string>
@@ -66,4 +70,23 @@
     <string name="do_not_ask_again_dialog">Bir daha sorma</string>
     <string name="add_widget_dialog">Widget ekle</string>
     <string name="add_widget_dialog_text">Ana ekranınıza, tüm açık görevlerinize genel bir bakış sunan bir widget eklemek ister misiniz?</string>
+    <string name="permission_granted">Bildirim izni verildi</string>
+    <string name="notification_permission_dialog_text">Son tarih yaklaştığında size bildirim gösterebilmemiz için izninize ihtiyacımız var.</string>
+    <string name="notification_permission_dialog_title">Bildirim izni</string>
+    <string name="todo_deadline_notif_channel_name">Görev son tarihleri</string>
+    <string name="todo_deadline_notif_channel_description">Görevlerin son tarihleriyle ilgili bildirimler</string>
+    <string name="deadline_notification_content_text">“%1$s” görevinizin son tarihine %2$s kaldı</string>
+    <string name="deadline_notification_content_title">Görevin son tarihi yaklaşıyor</string>
+    <string name="settings_notif_lead_time">Önceden bildirim süresi</string>
+    <string name="notif_lead_time_5_minutes">5 dakika</string>
+    <string name="notif_lead_time_30_minutes">30 dakika</string>
+    <string name="notif_lead_time_2_hours">2 saat</string>
+    <string name="notif_lead_time_1_day">1 gün</string>
+    <string name="undo_snackbar_action_label">Geri al</string>
+    <string name="dynamic_color_setting_label">Dinamik renkler</string>
+    <string name="sort_label_creation_date_newest_first">Önce en yeni oluşturulan</string>
+    <string name="sort_label_creation_date_oldest_first">Önce en eski oluşturulan</string>
+    <string name="sort_label_alphabetical_a_z">Alfabetik</string>
+    <string name="sort_label_alphabetical_z_a">Alfabetik (ters)</string>
+    <string name="sort_label_deadline_soonest_first">Son tarih (önce en yakın)</string>
 </resources>

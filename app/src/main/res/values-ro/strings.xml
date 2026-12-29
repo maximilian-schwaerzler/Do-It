@@ -19,6 +19,11 @@
         <item quantity="few">%1$d selectate</item>
         <item quantity="other">%1$d selectate</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">Sarcină ștearsă</item>
+        <item quantity="few">Sarcini șterse</item>
+        <item quantity="other">Sarcini șterse</item>
+    </plurals>
     <string name="add_new_todo_fab">Adaugă o nouă sarcină</string>
     <string name="you_did_everything_empty_text">Ai făcut totul! 🚀</string>
     <string name="done_headline">Gata</string>
@@ -67,4 +72,23 @@
     <string name="do_not_ask_again_dialog">Nu mai întreba</string>
     <string name="add_widget_dialog">Adaugă un widget</string>
     <string name="add_widget_dialog_text">Doriți să adăugați pe ecranul de start un widget care să vă ofere o imagine de ansamblu asupra tuturor sarcinilor dvs. deschise?</string>
+    <string name="permission_granted">Permisiunea pentru notificări a fost acordată</string>
+    <string name="notification_permission_dialog_text">Pentru a vă notifica atunci când se apropie termenul limită, avem nevoie de permisiunea dvs.</string>
+    <string name="notification_permission_dialog_title">Permisiune pentru notificări</string>
+    <string name="todo_deadline_notif_channel_name">Termenele limită ale sarcinilor</string>
+    <string name="todo_deadline_notif_channel_description">Notificări despre termenele limită ale sarcinilor</string>
+    <string name="deadline_notification_content_text">Termenul limită al sarcinii „%1$s” expiră în %2$s</string>
+    <string name="deadline_notification_content_title">Se apropie termenul limită al unei sarcini</string>
+    <string name="settings_notif_lead_time">Cu cât timp înainte se trimite notificarea</string>
+    <string name="notif_lead_time_5_minutes">5 minute</string>
+    <string name="notif_lead_time_30_minutes">30 de minute</string>
+    <string name="notif_lead_time_2_hours">2 ore</string>
+    <string name="notif_lead_time_1_day">1 zi</string>
+    <string name="undo_snackbar_action_label">Anulează</string>
+    <string name="dynamic_color_setting_label">Culori dinamice</string>
+    <string name="sort_label_creation_date_newest_first">Cele mai noi primele</string>
+    <string name="sort_label_creation_date_oldest_first">Cele mai vechi primele</string>
+    <string name="sort_label_alphabetical_a_z">Alfabetic</string>
+    <string name="sort_label_alphabetical_z_a">Alfabetic (invers)</string>
+    <string name="sort_label_deadline_soonest_first">Termen limită (cel mai apropiat primul)</string>
 </resources>

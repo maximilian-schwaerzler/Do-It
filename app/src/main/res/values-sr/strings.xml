@@ -19,6 +19,11 @@
         <item quantity="few">%1$d одабрана</item>
         <item quantity="other">%1$d одабрана</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">%1$d задатак избрисан</item>
+        <item quantity="few">%1$d задатка избрисана</item>
+        <item quantity="other">%1$d задатака избрисано</item>
+    </plurals>
     <string name="add_new_todo_fab">Додајте нови задатак</string>
     <string name="you_did_everything_empty_text">Урадио си све! 🚀</string>
     <string name="done_headline">Готово</string>
@@ -67,4 +72,23 @@
     <string name="do_not_ask_again_dialog">Не питај поново</string>
     <string name="add_widget_dialog">Додај виџет</string>
     <string name="add_widget_dialog_text">Да ли бисте желели да на почетни екран додате виџет са прегледом свих ваших отворених задатака?</string>
+    <string name="permission_granted">Дозвола за обавештења је одобрена</string>
+    <string name="notification_permission_dialog_text">Да бисмо вас обавестили када се рок приближи, потребна нам је ваша дозвола.</string>
+    <string name="notification_permission_dialog_title">Дозвола за обавештења</string>
+    <string name="todo_deadline_notif_channel_name">Рокови задатака</string>
+    <string name="todo_deadline_notif_channel_description">Обавештења о роковима задатака</string>
+    <string name="deadline_notification_content_text">Рок за задатак „%1$s“ истиче за %2$s</string>
+    <string name="deadline_notification_content_title">Приближава се рок задатка</string>
+    <string name="settings_notif_lead_time">Време обавештења пре рока</string>
+    <string name="notif_lead_time_5_minutes">5 минута</string>
+    <string name="notif_lead_time_30_minutes">30 минута</string>
+    <string name="notif_lead_time_2_hours">2 сата</string>
+    <string name="notif_lead_time_1_day">1 дан</string>
+    <string name="undo_snackbar_action_label">Опозови</string>
+    <string name="dynamic_color_setting_label">Динамичке боје</string>
+    <string name="sort_label_creation_date_newest_first">Прво најновији</string>
+    <string name="sort_label_creation_date_oldest_first">Прво најстарији</string>
+    <string name="sort_label_alphabetical_a_z">По абецеди</string>
+    <string name="sort_label_alphabetical_z_a">По абецеди (обрнуто)</string>
+    <string name="sort_label_deadline_soonest_first">Рок (прво најближи)</string>
 </resources>

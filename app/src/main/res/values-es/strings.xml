@@ -19,6 +19,11 @@
         <item quantity="many">%1$d seleccionados</item>
         <item quantity="other">%1$d seleccionados</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">Tarea eliminada</item>
+        <item quantity="many">Tareas eliminadas</item>
+        <item quantity="other">Tareas eliminadas</item>
+    </plurals>
     <string name="add_new_todo_fab">Añadir una nueva tarea</string>
     <string name="you_did_everything_empty_text">¡Lo has hecho todo! 🚀</string>
     <string name="done_headline">Hecho</string>
@@ -67,4 +72,23 @@
     <string name="do_not_ask_again_dialog">No me lo vuelvas a preguntar</string>
     <string name="add_widget_dialog">Añadir widget</string>
     <string name="add_widget_dialog_text">¿Te gustaría añadir a tu pantalla de inicio un widget con un resumen de todas tus tareas pendientes?</string>
+    <string name="permission_granted">Permiso de notificaciones concedido</string>
+    <string name="notification_permission_dialog_text">Para avisarte cuando se acerque la fecha límite, necesitamos tu permiso.</string>
+    <string name="notification_permission_dialog_title">Permiso de notificaciones</string>
+    <string name="todo_deadline_notif_channel_name">Fecha límite de tareas</string>
+    <string name="todo_deadline_notif_channel_description">Notificaciones sobre las fechas límite de las tareas</string>
+    <string name="deadline_notification_content_text">Tu tarea «%1$s» vence en %2$s</string>
+    <string name="deadline_notification_content_title">Se acerca la fecha límite de una tarea</string>
+    <string name="settings_notif_lead_time">Antelación de las notificaciones</string>
+    <string name="notif_lead_time_5_minutes">5 minutos</string>
+    <string name="notif_lead_time_30_minutes">30 minutos</string>
+    <string name="notif_lead_time_2_hours">2 horas</string>
+    <string name="notif_lead_time_1_day">1 día</string>
+    <string name="undo_snackbar_action_label">Deshacer</string>
+    <string name="dynamic_color_setting_label">Color dinámico</string>
+    <string name="sort_label_creation_date_newest_first">Más recientes primero</string>
+    <string name="sort_label_creation_date_oldest_first">Más antiguas primero</string>
+    <string name="sort_label_alphabetical_a_z">Orden alfabético</string>
+    <string name="sort_label_alphabetical_z_a">Orden alfabético (inverso)</string>
+    <string name="sort_label_deadline_soonest_first">Fecha límite (más próxima primero)</string>
 </resources>

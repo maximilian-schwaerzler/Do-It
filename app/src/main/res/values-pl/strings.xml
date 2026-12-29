@@ -20,6 +20,12 @@
         <item quantity="many">%1$d wybranych</item>
         <item quantity="other">%1$d wybranych</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">Zadanie usunięte</item>
+        <item quantity="few">Zadania usunięte</item>
+        <item quantity="many">Zadania usunięte</item>
+        <item quantity="other">Zadania usunięte</item>
+    </plurals>
     <string name="add_new_todo_fab">Dodaj nowe zadanie</string>
     <string name="you_did_everything_empty_text">Zrobiłeś wszystko! 🚀</string>
     <string name="done_headline">Gotowe</string>
@@ -68,4 +74,23 @@
     <string name="do_not_ask_again_dialog">Nie pytaj o to ponownie</string>
     <string name="add_widget_dialog">Dodaj widżet</string>
     <string name="add_widget_dialog_text">Czy chcesz dodać na ekran główny widżet zawierający przegląd wszystkich Twoich otwartych zadań?</string>
+    <string name="permission_granted">Przyznano uprawnienie do powiadomień</string>
+    <string name="notification_permission_dialog_text">Aby powiadomić Cię o zbliżającym się terminie, potrzebujemy Twojej zgody.</string>
+    <string name="notification_permission_dialog_title">Uprawnienie do powiadomień</string>
+    <string name="todo_deadline_notif_channel_name">Terminy zadań</string>
+    <string name="todo_deadline_notif_channel_description">Powiadomienia o terminach zadań</string>
+    <string name="deadline_notification_content_text">Termin zadania „%1$s” upływa za %2$s</string>
+    <string name="deadline_notification_content_title">Zbliża się termin zadania</string>
+    <string name="settings_notif_lead_time">Wyprzedzenie powiadomienia</string>
+    <string name="notif_lead_time_5_minutes">5 minut</string>
+    <string name="notif_lead_time_30_minutes">30 minut</string>
+    <string name="notif_lead_time_2_hours">2 godziny</string>
+    <string name="notif_lead_time_1_day">1 dzień</string>
+    <string name="undo_snackbar_action_label">Cofnij</string>
+    <string name="dynamic_color_setting_label">Kolory dynamiczne</string>
+    <string name="sort_label_creation_date_newest_first">Od najnowszych</string>
+    <string name="sort_label_creation_date_oldest_first">Od najstarszych</string>
+    <string name="sort_label_alphabetical_a_z">Alfabetycznie</string>
+    <string name="sort_label_alphabetical_z_a">Alfabetycznie (odwrotnie)</string>
+    <string name="sort_label_deadline_soonest_first">Termin (od najbliższego)</string>
 </resources>

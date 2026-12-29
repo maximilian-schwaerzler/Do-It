@@ -18,6 +18,10 @@
         <item quantity="one">%1$d தேர்ந்தெடுக்கப்பட்ட</item>
         <item quantity="other">%1$d தேர்ந்தெடுக்கப்பட்ட</item>
     </plurals>
+    <plurals name="todos_deleted_template">
+        <item quantity="one">பணி நீக்கப்பட்டது</item>
+        <item quantity="other">பணிகள் நீக்கப்பட்டன</item>
+    </plurals>
     <string name="add_new_todo_fab">புதிய TODO-வைச் சேர்க்கவும்</string>
     <string name="you_did_everything_empty_text">நீங்கள் எல்லாவற்றையும் செய்தீர்கள்! 🚀</string>
     <string name="done_headline">முடிந்தது</string>
@@ -66,4 +70,23 @@
     <string name="do_not_ask_again_dialog">மீண்டும் கேட்காதே</string>
     <string name="add_widget_dialog">விட்ஜெட்டைச் சேர்</string>
     <string name="add_widget_dialog_text">உங்கள் திறந்திருக்கும் அனைத்துப் பணிகளின் கண்ணோட்டத்துடன் கூடிய ஒரு விட்ஜெட்டை உங்கள் முகப்புத் திரையில் சேர்க்க விரும்புகிறீர்களா?</string>
+    <string name="permission_granted">அறிவிப்பு அனுமதி வழங்கப்பட்டது</string>
+    <string name="notification_permission_dialog_text">காலக்கெடு நெருங்கும்போது உங்களுக்கு அறிவிப்பைக் காட்ட, உங்கள் அனுமதி தேவை.</string>
+    <string name="notification_permission_dialog_title">அறிவிப்பு அனுமதி</string>
+    <string name="todo_deadline_notif_channel_name">பணிகளின் காலக்கெடு</string>
+    <string name="todo_deadline_notif_channel_description">பணிகளின் காலக்கெடு பற்றிய அறிவிப்புகள்</string>
+    <string name="deadline_notification_content_text">உங்கள் பணி “%1$s” - காலக்கெடுவிற்கு இன்னும் %2$s உள்ளது</string>
+    <string name="deadline_notification_content_title">பணியின் காலக்கெடு நெருங்குகிறது</string>
+    <string name="settings_notif_lead_time">முன்கூட்டிய அறிவிப்பு நேரம்</string>
+    <string name="notif_lead_time_5_minutes">5 நிமிடங்கள்</string>
+    <string name="notif_lead_time_30_minutes">30 நிமிடங்கள்</string>
+    <string name="notif_lead_time_2_hours">2 மணிநேரம்</string>
+    <string name="notif_lead_time_1_day">1 நாள்</string>
+    <string name="undo_snackbar_action_label">செயல்தவிர்</string>
+    <string name="dynamic_color_setting_label">மாறும் நிறங்கள்</string>
+    <string name="sort_label_creation_date_newest_first">புதியவை முதலில்</string>
+    <string name="sort_label_creation_date_oldest_first">பழையவை முதலில்</string>
+    <string name="sort_label_alphabetical_a_z">அகரவரிசை</string>
+    <string name="sort_label_alphabetical_z_a">அகரவரிசை (தலைகீழ்)</string>
+    <string name="sort_label_deadline_soonest_first">காலக்கெடு (விரைவில் முடிவது முதலில்)</string>
 </resources>
