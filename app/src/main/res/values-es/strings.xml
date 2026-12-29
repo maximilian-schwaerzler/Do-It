@@ -27,7 +27,7 @@
     <string name="add_new_todo_fab">Añadir una nueva tarea</string>
     <string name="you_did_everything_empty_text">¡Lo has hecho todo! 🚀</string>
     <string name="done_headline">Hecho</string>
-    <string name="open_headline">Abrir</string>
+    <string name="open_headline">Pendientes</string>
     <string name="nothing_to_do_empty_text">¡No hay nada que hacer! 🥳</string>
     <string name="add_new_todo_button">Añade una nueva tarea con el botón de abajo.</string>
     <string name="discard_changes_question">¿Desea descartar los cambios?</string>
@@ -38,9 +38,9 @@
     <string name="cancel">Cancelar</string>
     <string name="done_fab">Hecho</string>
     <string name="add_new_todo_app_bar">Añadir nueva tarea</string>
-    <string name="edit_todo_app_bar">Editar lista de tareas pendientes</string>
-    <string name="delete_todo">Eliminar tareas pendientes</string>
-    <string name="share_todo">Compartir Lista de tareas pendientes</string>
+    <string name="edit_todo_app_bar">Editar tarea</string>
+    <string name="delete_todo">Eliminar tarea</string>
+    <string name="share_todo">Compartir tarea</string>
     <string name="title">Título</string>
     <string name="required">Obligatorio</string>
     <string name="description">Descripción</string>
@@ -57,9 +57,9 @@
     <string name="settings_language_dialog_title">Selecciona el idioma</string>
     <string name="settings_language_system_default">Configuración predeterminada del sistema</string>
     <string name="settings_app_bar">Configuración</string>
-    <string name="theme_light">Luz</string>
+    <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
-    <string name="theme_follow_system">Sistema de seguimiento</string>
+    <string name="theme_follow_system">Según el sistema</string>
     <string name="settings_section_about">Acerca de</string>
     <string name="app_version">Versión</string>
     <string name="source_code">Código fuente</string>
