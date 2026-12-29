@@ -6,16 +6,20 @@ Follow these steps in order when cutting a new release.
 
 - [ ] All intended commits are merged to `master`
 - [ ] `./gradlew check` passes clean (lint + unit tests)
+- [ ] `./gradlew connectedAndroidTest` passes on an emulator
 - [ ] Open translation pull requests are reviewed and merged
+
+> [!WARNING]
+> `connectedAndroidTest` runs on every connected device and uninstalls the app afterwards, which deletes its todos and settings. Disconnect any phone that has the app installed.
 
 ## 2. Version bump
 
 Update the version in **both** of the following files:
 
-| File                                 | Field(s) to change                                                       |
-|--------------------------------------|--------------------------------------------------------------------------|
-| `app/build.gradle.kts` (lines 61–62) | Increment `versionCode` by 1; set `versionName` to the new semver string |
-| `CITATION.cff` (line 26)             | Set `version:` to match the new `versionName`                            |
+| File                   | Field(s) to change                                                                      |
+|------------------------|-----------------------------------------------------------------------------------------|
+| `app/build.gradle.kts` | Increment `versionCode` by 1; set `versionName` to the new semver string                |
+| `CITATION.cff`         | Set `version:` to match the new `versionName`; set `date-released:` to the release date |
 
 ## 3. Changelogs
 
@@ -55,5 +59,6 @@ Verify the output at `app/build/outputs/apk/release/Do-It-release.apk`.
 
 ## 7. Post-release
 
+- [ ] Set `commit:` in `CITATION.cff` to the hash of the tagged release commit (`git rev-parse "v<versionName>^{commit}"`), then commit and push it as `chore: update commit hash for version <versionName> in CITATION.cff`
 - [ ] F-Droid detects the new tag automatically via fastlane metadata — monitor the [F-Droid build status](https://monitor.f-droid.org/builds) page
 - [ ] Confirm the new version appears on F-Droid (typically takes a few days)
