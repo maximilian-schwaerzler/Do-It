@@ -55,8 +55,8 @@ A modern Android to-do app built with Jetpack Compose and Material Design 3.
 
 ## Requirements
 
-- Android Studio Meerkat or newer
-- JDK 11+
+- Android Studio Quail 4 (2026.1.4) or newer
+- JDK 17+
 - Android device or emulator running API 26+
 
 ## App translation
