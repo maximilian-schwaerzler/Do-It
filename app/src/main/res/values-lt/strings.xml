@@ -64,6 +64,11 @@
     <string name="settings_section_general">Bendrieji</string>
     <string name="overview_widget_description">Jūsų nebaigtų užduočių apžvalga</string>
     <string name="new_todo_shortcut_short_label">Naujas užduotis</string>
+    <string name="settings_widget_transparency">Valdiklio skaidrumas</string>
+    <string name="settings_widget_text_color">Valdiklio teksto spalva</string>
+    <string name="widget_text_color_automatic">Automatinė</string>
+    <string name="widget_text_color_light">Šviesi</string>
+    <string name="widget_text_color_dark">Tamsi</string>
     <string name="yes_dialog">Taip</string>
     <string name="do_not_ask_again_dialog">Daugiau neklausk</string>
     <string name="add_widget_dialog">Pridėti valdiklį</string>

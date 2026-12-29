@@ -63,6 +63,11 @@
     <string name="settings_section_general">General</string>
     <string name="overview_widget_description">Resumen de tus tareas pendientes</string>
     <string name="new_todo_shortcut_short_label">Nueva tarea pendiente</string>
+    <string name="settings_widget_transparency">Transparencia del widget</string>
+    <string name="settings_widget_text_color">Color del texto del widget</string>
+    <string name="widget_text_color_automatic">Automático</string>
+    <string name="widget_text_color_light">Claro</string>
+    <string name="widget_text_color_dark">Oscuro</string>
     <string name="yes_dialog">Sí</string>
     <string name="do_not_ask_again_dialog">No me lo vuelvas a preguntar</string>
     <string name="add_widget_dialog">Añadir widget</string>

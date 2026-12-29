@@ -64,6 +64,11 @@
     <string name="settings_section_general">Ogólne</string>
     <string name="overview_widget_description">Przegląd Twoich otwartych zadań</string>
     <string name="new_todo_shortcut_short_label">Nowe zadanie do wykonania</string>
+    <string name="settings_widget_transparency">Przezroczystość widżetu</string>
+    <string name="settings_widget_text_color">Kolor tekstu widżetu</string>
+    <string name="widget_text_color_automatic">Automatyczny</string>
+    <string name="widget_text_color_light">Jasny</string>
+    <string name="widget_text_color_dark">Ciemny</string>
     <string name="yes_dialog">Tak</string>
     <string name="do_not_ask_again_dialog">Nie pytaj o to ponownie</string>
     <string name="add_widget_dialog">Dodaj widżet</string>
