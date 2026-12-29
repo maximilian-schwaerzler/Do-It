@@ -68,6 +68,11 @@
     <string name="settings_section_general">Generali</string>
     <string name="overview_widget_description">Panoramica delle attività in sospeso</string>
     <string name="new_todo_shortcut_short_label">Nuova attività</string>
+    <string name="settings_widget_transparency">Trasparenza del widget</string>
+    <string name="settings_widget_text_color">Colore del testo del widget</string>
+    <string name="widget_text_color_automatic">Automatico</string>
+    <string name="widget_text_color_light">Chiaro</string>
+    <string name="widget_text_color_dark">Scuro</string>
     <string name="yes_dialog">Sì</string>
     <string name="do_not_ask_again_dialog">Non chiedermelo di nuovo</string>
     <string name="add_widget_dialog">Aggiungi widget</string>

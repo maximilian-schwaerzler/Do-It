@@ -66,6 +66,11 @@
     <string name="settings_section_general">பொது</string>
     <string name="overview_widget_description">உங்கள் திறந்த செய்ய வேண்டியவைகளின் கண்ணோட்டம்</string>
     <string name="new_todo_shortcut_short_label">புதிய பணி</string>
+    <string name="settings_widget_transparency">விட்ஜெட் வெளிப்படைத்தன்மை</string>
+    <string name="settings_widget_text_color">விட்ஜெட் உரை நிறம்</string>
+    <string name="widget_text_color_automatic">தானியங்கி</string>
+    <string name="widget_text_color_light">வெளிர்</string>
+    <string name="widget_text_color_dark">அடர்</string>
     <string name="yes_dialog">ஆம்</string>
     <string name="do_not_ask_again_dialog">மீண்டும் கேட்காதே</string>
     <string name="add_widget_dialog">விட்ஜெட்டைச் சேர்</string>
