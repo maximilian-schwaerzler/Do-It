@@ -31,7 +31,7 @@ To run a single test class:
 - **Persistence:** Room 2.8.4 (via KSP 2.3.7)
 - **Date/Time:** `kotlinx-datetime` 0.8.0 (`kotlin.time.Instant` for timestamps)
 - **Async:** Kotlin Coroutines + `StateFlow` / `Flow`
-- **Min SDK:** 24 (Android 7.0+), **Target/Compile SDK:** 36
+- **Min SDK:** 24 (Android 7.0+), **Target SDK:** 36, **Compile SDK:** 37
 - **Java compatibility:** VERSION_11
 - **Build system:** Gradle with Kotlin DSL (`build.gradle.kts`) and version catalog (`gradle/libs.versions.toml`)
 - **Testing:** JUnit 4 (unit), Espresso + AndroidJUnit4 (instrumented), Compose UI Test
