@@ -1,0 +1,4 @@
+- Fixed deadlines being saved a day early in some time zones
+- Fixed unsaved changes to a todo being lost when rotating the screen
+- The deadline date picker is now fully usable in landscape
+- Various bug fixes and improvements
