@@ -151,8 +151,10 @@ class EditTodoViewModel(
      * Loads the todo with the given [id] from the database and populates the form state.
      *
      * Also stores the original values so [isModified] can compare against them.
+     * No-op if that todo is already loaded, so unsaved changes survive activity recreation.
      */
     fun loadTodo(id: Int) {
+        if (originalTodo?.id == id) return
         viewModelScope.launch {
             val todo = repository.getById(id) ?: return@launch
             originalTodo = todo
