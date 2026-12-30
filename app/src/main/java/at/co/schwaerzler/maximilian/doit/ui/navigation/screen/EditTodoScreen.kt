@@ -55,6 +55,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -221,9 +222,9 @@ private fun EditTodoScreenContent(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showDatePicker by remember { mutableStateOf(false) }
-    var showTimePicker by remember { mutableStateOf(false) }
-    var pendingDateMillis by remember { mutableLongStateOf(0L) }
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    var showTimePicker by rememberSaveable { mutableStateOf(false) }
+    var pendingDateMillis by rememberSaveable { mutableLongStateOf(0L) }
     val activity = LocalActivity.current
     val titleFocusRequester = remember { FocusRequester() }
 
@@ -273,7 +274,12 @@ private fun EditTodoScreenContent(
                 }) { Text(stringResource(R.string.cancel)) }
             }
         ) {
-            DatePicker(state = datePickerState)
+            // Without scrolling, the month grid overlaps the weekdays and buttons when the dialog is
+            // shorter than the picker, e.g. on phones in landscape.
+            DatePicker(
+                state = datePickerState,
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            )
         }
     }
 
