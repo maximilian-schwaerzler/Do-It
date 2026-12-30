@@ -193,6 +193,41 @@ class EditTodoViewModelTest {
         assertEquals(newDeadline, db.todoDao().getById(id)!!.deadlineDateTime)
     }
 
+    // loadTodo
+
+    @Test
+    fun loadTodo_sameIdAgain_keepsUnsavedChanges() = runTest {
+        val id = insertTodo("Original", "Old details", deadlineSeconds = 1_600_000_000L)
+        val newDeadline = Instant.fromEpochSeconds(1_700_000_000L)
+        viewModel.loadTodo(id)
+        viewModel.updateTitle("Changed")
+        viewModel.updateDescription("New details")
+        viewModel.updateDeadline(newDeadline)
+
+        // The screen calls loadTodo again after the activity is recreated, e.g. on rotation.
+        viewModel.loadTodo(id)
+
+        val state = viewModel.uiState.value
+        assertEquals("Changed", state.title)
+        assertEquals("New details", state.description)
+        assertEquals(newDeadline, state.deadline)
+        assertTrue(viewModel.isModified.first())
+    }
+
+    @Test
+    fun loadTodo_differentId_loadsOtherTodo() = runTest {
+        val firstId = insertTodo("First")
+        val secondId = insertTodo("Second", "Second details")
+        viewModel.loadTodo(firstId)
+        viewModel.updateTitle("Changed")
+
+        viewModel.loadTodo(secondId)
+
+        assertEquals("Second", viewModel.uiState.value.title)
+        assertEquals("Second details", viewModel.uiState.value.description)
+        assertFalse(viewModel.isModified.first())
+    }
+
     // isModified flow
 
     @Test

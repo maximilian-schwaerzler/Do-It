@@ -111,7 +111,7 @@ fun EditTodoScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isModified by viewModel.isModified.collectAsStateWithLifecycle()
     var showDiscardDialog by remember { mutableStateOf(false) }
-    var showNotificationPermissionDialog by remember { mutableStateOf(false) }
+    var showNotificationPermissionDialog by rememberSaveable { mutableStateOf(false) }
     val notificationDialogSuppressed by viewModel.notificationDialogSuppressed.collectAsStateWithLifecycle()
 
     LaunchedEffect(todoId) {
