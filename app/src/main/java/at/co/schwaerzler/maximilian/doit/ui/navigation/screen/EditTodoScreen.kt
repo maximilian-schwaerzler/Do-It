@@ -35,16 +35,17 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
@@ -208,7 +209,6 @@ fun EditTodoScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EditTodoScreenContent(
     id: Int?,
@@ -440,7 +440,6 @@ private fun EditTodoScreenContent(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DeadlineTimePickerDialog(
     initialHour: Int,
@@ -453,10 +452,15 @@ private fun DeadlineTimePickerDialog(
         initialMinute = initialMinute,
         is24Hour = true
     )
-    AlertDialog(
+    TimePickerDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.select_time)) },
-        text = { TimePicker(state = timePickerState) },
+        title = {
+            Text(
+                stringResource(R.string.select_time),
+                modifier = Modifier.padding(bottom = 20.dp),
+                style = MaterialTheme.typography.labelMedium
+            )
+        },
         confirmButton = {
             TextButton(onClick = { onConfirm(timePickerState.hour, timePickerState.minute) }) {
                 Text("OK")
@@ -465,7 +469,9 @@ private fun DeadlineTimePickerDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         }
-    )
+    ) {
+        TimePicker(state = timePickerState)
+    }
 }
 
 private fun Instant.formatDeadline(): String {
