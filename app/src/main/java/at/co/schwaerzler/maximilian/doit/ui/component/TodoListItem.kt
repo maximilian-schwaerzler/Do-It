@@ -18,7 +18,6 @@ package at.co.schwaerzler.maximilian.doit.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -147,24 +146,10 @@ fun TodoListItem(
         enableDismissFromStartToEnd = false
     ) {
         ListItem(
-            modifier = Modifier
-                .fillMaxWidth()
-                .combinedClickable(
-                    onLongClick = {
-                        onLongClick()
-                    },
-                    onClick = {
-                        onClick()
-                    },
-                    onLongClickLabel = stringResource(R.string.select_this_todo)
-                ),
-            headlineContent = {
-                Text(
-                    todo.title,
-                    overflow = TextOverflow.Ellipsis,
-                    textDecoration = if (todo.state == TodoState.DONE) TextDecoration.LineThrough else null
-                )
-            },
+            onClick = onClick,
+            onLongClick = onLongClick,
+            onLongClickLabel = stringResource(R.string.select_this_todo),
+            modifier = Modifier.fillMaxWidth(),
             supportingContent = if (deadlineText != null) {
                 {
                     Text(
@@ -181,7 +166,13 @@ fun TodoListItem(
             colors = if (selected) ListItemDefaults.colors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer
             ) else ListItemDefaults.colors()
-        )
+        ) {
+            Text(
+                todo.title,
+                overflow = TextOverflow.Ellipsis,
+                textDecoration = if (todo.state == TodoState.DONE) TextDecoration.LineThrough else null
+            )
+        }
     }
 }
 

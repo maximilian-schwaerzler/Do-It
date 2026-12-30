@@ -25,13 +25,13 @@ To run a single test class:
 ## Tech Stack
 
 - **Language:** Kotlin 2.4.20
-- **UI:** Jetpack Compose (BOM 2026.09.00) with Material Design 3
+- **UI:** Jetpack Compose (BOM 2026.12.00) with Material Design 3
 - **Navigation:** Navigation Compose 2.10.2 with type-safe routes (`kotlinx-serialization-json`)
 - **Serialization:** `kotlinx-serialization-json` 1.11.0
 - **Persistence:** Room 2.8.5 (via KSP 2.3.7)
 - **Date/Time:** `kotlinx-datetime` 0.8.0 (`kotlin.time.Instant` for timestamps)
 - **Async:** Kotlin Coroutines + `StateFlow` / `Flow`
-- **Min SDK:** 26 (Android 8.0+), **Target SDK:** 36, **Compile SDK:** 37
+- **Min SDK:** 26 (Android 8.0+), **Target SDK:** 36, **Compile SDK:** 37.1
 - **Java compatibility:** VERSION_11
 - **Build system:** Gradle with Kotlin DSL (`build.gradle.kts`) and version catalog (`gradle/libs.versions.toml`)
 - **Testing:** JUnit 4 (unit), Espresso + AndroidJUnit4 (instrumented), Compose UI Test

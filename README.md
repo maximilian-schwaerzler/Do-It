@@ -44,7 +44,7 @@ A modern Android to-do app built with Jetpack Compose and Material Design 3.
 | Layer       | Technology                                    |
 |-------------|-----------------------------------------------|
 | Language    | Kotlin 2.4.20                                 |
-| UI          | Jetpack Compose (BOM 2026.09.00) + Material 3 |
+| UI          | Jetpack Compose (BOM 2026.12.00) + Material 3 |
 | Navigation  | Navigation Compose 2.10.2 (type-safe routes)  |
 | Persistence | Room 2.8.5 · DataStore Preferences 1.2.1      |
 | Async       | Kotlinx Coroutines 1.11.0                     |

@@ -32,7 +32,9 @@ room {
 android {
     namespace = "at.co.schwaerzler.maximilian.doit"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     val keystorePropertiesFile = rootProject.file("keystore.properties")
