@@ -64,6 +64,7 @@ Current source files:
 - `ui/navigation/screen/EditTodoScreen.kt` — add/edit screen, reused for both modes via nullable `todoId`
 - `ui/navigation/screen/SettingsScreen.kt` — settings screen (app version, GitHub, F-Droid links)
 - `data/AppPreferences.kt` — `DataStore` wrapper for user preferences (e.g. theme, notification lead time)
+- `util/DeadlineUtils.kt` — converts between deadlines and the UTC-midnight values used by the Material date picker
 - `util/IntentUtils.kt` — extension to open URLs via `Intent`
 - `util/NotificationLeadTime.kt` — enum for the four selectable notification lead-time options
 - `util/ThemeUtils.kt` — helpers for mapping preference values to Material3 theme config
