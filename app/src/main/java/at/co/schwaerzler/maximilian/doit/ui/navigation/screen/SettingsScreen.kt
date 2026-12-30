@@ -31,7 +31,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -43,6 +43,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -50,7 +51,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -128,7 +128,6 @@ fun SettingsScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreenContent(
     onNavigateBack: () -> Unit,
@@ -188,60 +187,53 @@ fun SettingsScreenContent(
             ) {
                 SettingsSectionHeader(stringResource(R.string.settings_section_general))
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.theme))
-                    },
+                    onClick = { showThemeDialog = true },
                     supportingContent = {
                         Text(stringResource(themeMode.labelRes))
                     },
                     leadingContent = {
                         Icon(painterResource(themeMode.iconRes), contentDescription = null)
-                    },
-                    modifier = Modifier.clickable { showThemeDialog = true }
-                )
+                    }
+                ) {
+                    Text(stringResource(R.string.theme))
+                }
 
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.dynamic_color_setting_label))
-                    },
                     leadingContent = {
                         Icon(painterResource(R.drawable.colors_24px), contentDescription = null)
                     },
                     trailingContent = { Switch(useDynamicColors, { onSetUseDynamicColors(it) }) }
-                )
+                ) {
+                    Text(stringResource(R.string.dynamic_color_setting_label))
+                }
 
                 WidgetTransparencyItem(widgetTransparency, onSetWidgetTransparency)
 
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.settings_widget_text_color))
-                    },
+                    onClick = { showWidgetTextColorDialog = true },
                     supportingContent = {
                         Text(stringResource(widgetTextColor.labelRes))
                     },
                     leadingContent = {
                         Icon(painterResource(R.drawable.title_24px), contentDescription = null)
-                    },
-                    modifier = Modifier.clickable { showWidgetTextColorDialog = true }
-                )
+                    }
+                ) {
+                    Text(stringResource(R.string.settings_widget_text_color))
+                }
 
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.settings_language))
-                    },
+                    onClick = { showLanguageDialog = true },
                     supportingContent = {
                         Text(currentLanguageDisplay)
                     },
                     leadingContent = {
                         Icon(painterResource(R.drawable.language_24px), contentDescription = null)
-                    },
-                    modifier = Modifier.clickable { showLanguageDialog = true }
-                )
+                    }
+                ) {
+                    Text(stringResource(R.string.settings_language))
+                }
 
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.settings_notif_lead_time))
-                    },
                     supportingContent = {
                         ExposedDropdownMenuBox(
                             expanded = notifLeadTimeExpanded,
@@ -280,12 +272,11 @@ fun SettingsScreenContent(
                     leadingContent = {
                         Icon(painterResource(R.drawable.event_24px), contentDescription = null)
                     }
-                )
+                ) {
+                    Text(stringResource(R.string.settings_notif_lead_time))
+                }
                 SettingsSectionHeader(stringResource(R.string.settings_section_about))
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.app_version))
-                    },
                     supportingContent = versionName?.let { version -> { Text(version) } },
                     leadingContent = {
                         Icon(painterResource(R.drawable.info_24px), contentDescription = null)
@@ -295,25 +286,25 @@ fun SettingsScreenContent(
                             context.openUrl("$githubReleasesBaseUrl/v$version")
                         }
                     } ?: Modifier
-                )
+                ) {
+                    Text(stringResource(R.string.app_version))
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.source_code))
-                    },
+                    onClick = { context.openUrl(githubUrl) },
                     leadingContent = {
                         Icon(painterResource(R.drawable.code_24px), contentDescription = null)
-                    },
-                    modifier = Modifier.clickable { context.openUrl(githubUrl) }
-                )
+                    }
+                ) {
+                    Text(stringResource(R.string.source_code))
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.f_droid_package))
-                    },
+                    onClick = { context.openUrl(fdroidUrl) },
                     leadingContent = {
                         Icon(painterResource(R.drawable.fdroid), contentDescription = null)
-                    },
-                    modifier = Modifier.clickable { context.openUrl(fdroidUrl) }
-                )
+                    }
+                ) {
+                    Text(stringResource(R.string.f_droid_package))
+                }
             }
         }
     }
@@ -360,16 +351,15 @@ fun SettingsScreenContent(
 private fun WidgetTransparencyItem(transparency: Int, onSetTransparency: (Int) -> Unit) {
     val label = stringResource(R.string.settings_widget_transparency)
     val locale = LocalConfiguration.current.locales[0]
-    var sliderValue by remember(transparency) { mutableFloatStateOf(transparency / 100f) }
+    val sliderState = remember(transparency) { SliderState(transparency / 100f, steps = 9) }
 
     ListItem(
-        headlineContent = { Text(label) },
         supportingContent = {
             Slider(
-                value = sliderValue,
-                onValueChange = { sliderValue = it },
-                onValueChangeFinished = { onSetTransparency((sliderValue * 100).roundToInt()) },
-                steps = 9,
+                state = sliderState,
+                // The slider doesn't update its state itself when a callback is passed.
+                onValueChange = { sliderState.value = it },
+                onValueChangeFinished = { onSetTransparency((sliderState.value * 100).roundToInt()) },
                 modifier = Modifier.semantics { contentDescription = label }
             )
         },
@@ -379,12 +369,12 @@ private fun WidgetTransparencyItem(transparency: Int, onSetTransparency: (Int) -
         trailingContent = {
             // Fixed width, so that the slider isn't resized while it is being dragged.
             Text(
-                NumberFormat.getPercentInstance(locale).format(sliderValue),
+                NumberFormat.getPercentInstance(locale).format(sliderState.value),
                 textAlign = TextAlign.End,
                 modifier = Modifier.widthIn(min = 48.dp)
             )
         }
-    )
+    ) { Text(label) }
 }
 
 @Composable

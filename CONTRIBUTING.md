@@ -24,7 +24,7 @@ For a general overview of the project see the [README](README.md).
 
 - [Android Studio](https://developer.android.com/studio) Quail 4 (2026.1.4) or newer
 - JDK 17 or newer (bundled with Android Studio)
-- Android SDK with API 37 (compile SDK) installed; the app supports API 26 and newer
+- Android SDK with API 37.1 (compile SDK) installed; the app supports API 26 and newer
 
 **Getting started**
 
