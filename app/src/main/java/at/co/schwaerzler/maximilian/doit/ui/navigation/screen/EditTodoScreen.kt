@@ -72,15 +72,14 @@ import at.co.schwaerzler.maximilian.doit.data.EditTodoViewModel.EditTodoUiState
 import at.co.schwaerzler.maximilian.doit.ui.component.MaxWidthLayout
 import at.co.schwaerzler.maximilian.doit.ui.component.NotificationPermissionDialog
 import at.co.schwaerzler.maximilian.doit.ui.theme.DoItTheme
+import at.co.schwaerzler.maximilian.doit.util.deadlineFromPicker
+import at.co.schwaerzler.maximilian.doit.util.toPickerMillis
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionState
 import com.google.accompanist.permissions.PermissionStatus
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 import kotlinx.datetime.toJavaLocalDateTime
 import kotlinx.datetime.toLocalDateTime
 import java.time.format.DateTimeFormatter
@@ -254,7 +253,7 @@ private fun EditTodoScreenContent(
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = uiState.deadline?.toEpochMilliseconds()
+            initialSelectedDateMillis = uiState.deadline?.toPickerMillis()
         )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
@@ -288,7 +287,7 @@ private fun EditTodoScreenContent(
             initialMinute = initMinute,
             onDismiss = { showTimePicker = false },
             onConfirm = { hour, minute ->
-                onDeadlineChange(buildInstant(pendingDateMillis, hour, minute))
+                onDeadlineChange(deadlineFromPicker(pendingDateMillis, hour, minute))
                 showTimePicker = false
             }
         )
@@ -467,15 +466,6 @@ private fun DeadlineTimePickerDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         }
     )
-}
-
-private fun buildInstant(dateEpochMs: Long, hour: Int, minute: Int): Instant {
-    // DatePicker returns UTC midnight; resolve local date first to handle DST correctly
-    val localDate = Instant.fromEpochMilliseconds(dateEpochMs)
-        .toLocalDateTime(TimeZone.currentSystemDefault())
-        .date
-    return LocalDateTime(localDate, LocalTime(hour, minute))
-        .toInstant(TimeZone.currentSystemDefault())
 }
 
 private fun Instant.formatDeadline(): String {
